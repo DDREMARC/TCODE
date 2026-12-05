@@ -1,0 +1,241 @@
+Screen {
+    background: $background;
+    layers: base;
+}
+
+#header {
+    height: 1;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+    background: $panel;
+    link-style: none;
+    link-color: $text;
+    link-background: $panel-lighten-1;
+    link-style-hover: bold;
+    link-color-hover: #000000;
+    link-background-hover: $primary;
+}
+
+#body {
+    height: 1fr;
+}
+
+/* Paneles en cajas con título, como la captura */
+#sidebar, #main, #termbox {
+    border: round $panel-lighten-3;
+    border-title-color: $text-muted;
+    border-title-style: bold;
+}
+#sidebar:focus-within, #main:focus-within, #termbox:focus-within {
+    border: round $primary;
+    border-title-color: $primary;
+}
+
+#sidebar {
+    width: 34;
+    min-width: 12;
+}
+#explorer {
+    background: $background;
+    scrollbar-size-vertical: 1;
+}
+
+#main {
+    width: 1fr;
+    border: none;
+}
+#main:focus-within {
+    border: none;
+}
+
+#tabs {
+    height: 1fr;
+    border: round $panel-lighten-3;
+}
+#tabs:focus-within {
+    border: round $primary;
+}
+
+/* Pestañas en cajitas (solo editor) */
+#tabs Tabs {
+    height: 3;
+}
+#tabs Tabs Underline {
+    display: none;
+}
+#tabs Tab {
+    height: 3;
+    border: round $panel-lighten-3;
+    padding: 0 1;
+    margin: 0 1 0 0;
+    color: $text-muted;
+}
+#tabs Tab.-active {
+    border: round $primary;
+    color: $primary;
+    text-style: bold;
+}
+#tabs Tab:hover {
+    color: $text;
+}
+
+TabPane {
+    padding: 0;
+}
+
+#help {
+    padding: 1 2;
+}
+
+Editor {
+    border: none;
+    padding: 0;
+    background: $background;
+}
+Editor:focus {
+    border: none;
+}
+
+#termbox {
+    height: 40%;
+    min-height: 3;
+}
+#tabs.-hidden {
+    display: none;
+}
+#termbox.-max {
+    height: 1fr;
+}
+#main.-side {
+    layout: horizontal;
+}
+#main.-side #tabs {
+    width: 1fr;
+    height: 1fr;
+}
+#main.-side #termbox {
+    width: 45%;
+    height: 1fr;
+}
+
+#status {
+    height: 2;
+    background: $panel;
+}
+
+/* Barras de desplazamiento discretas */
+Editor, #explorer {
+    scrollbar-size: 1 1;
+    scrollbar-background: $background;
+    scrollbar-background-hover: $background;
+    scrollbar-color: $panel-lighten-2;
+    scrollbar-color-hover: $primary 60%;
+    scrollbar-color-active: $primary;
+    scrollbar-corner-color: $background;
+}
+
+/* ---------- barra lateral ---------- */
+#sidetabs {
+    height: 2;
+}
+#sidetabs Tab {
+    padding: 0 1;
+    color: $text-muted;
+}
+#sidetabs Tab.-active {
+    color: $primary;
+    text-style: bold;
+}
+#sideswitch, #projects, #files {
+    height: 1fr;
+}
+#no-project {
+    padding: 1;
+}
+#account {
+    height: auto;
+    padding: 0 1;
+    border-bottom: solid $panel-lighten-2;
+}
+#gh-state {
+    height: 1;
+}
+#gh-buttons {
+    height: 1;
+    margin-bottom: 1;
+}
+#proj-actions {
+    height: 1;
+    padding: 0 1;
+    margin: 1 0;
+}
+ProjectsPanel Button {
+    height: 1;
+    min-width: 0;
+    width: 1fr;
+    border: none;
+    margin: 0 1 0 0;
+    background: $panel-lighten-1;
+    color: $text;
+}
+ProjectsPanel Button:hover {
+    background: $panel-lighten-2;
+}
+ProjectsPanel Button.-primary {
+    background: $primary;
+    color: #000000;
+    text-style: bold;
+}
+ProjectsPanel Button:focus {
+    text-style: bold reverse;
+}
+#proj-list {
+    height: 1fr;
+    border: none;
+    background: $background;
+    padding: 0;
+}
+#proj-list > .option-list--option-highlighted {
+    background: $panel-lighten-1;
+}
+
+/* ---------- ventanas ---------- */
+AskText, RepoPicker {
+    align: center middle;
+    background: $background 70%;
+}
+.dialog {
+    width: 70;
+    height: auto;
+    max-height: 80%;
+    padding: 1 2;
+    border: round $primary;
+    border-title-color: $primary;
+    border-title-style: bold;
+    background: $surface;
+}
+.dialog.wide {
+    width: 90;
+    height: 80%;
+}
+.dialog-label {
+    margin-bottom: 1;
+    color: $text-muted;
+}
+.dialog Input {
+    margin-bottom: 1;
+}
+.dialog #repos {
+    height: 1fr;
+    margin-bottom: 1;
+    border: none;
+    background: $surface;
+}
+.dialog-buttons {
+    height: auto;
+    align-horizontal: right;
+}
+.dialog-buttons Button {
+    margin-left: 1;
+}
