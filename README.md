@@ -1,6 +1,6 @@
 # TCode
 
-Editor de código para la terminal, inspirado en VS Code: explorador de archivos,
+Editor de código para la terminal, explorador de archivos,
 editor con resaltado de sintaxis y terminal integrada en una sola ventana.
 Hecho con [Textual](https://textual.textualize.io/) y [pyte](https://github.com/selectel/pyte).
 
